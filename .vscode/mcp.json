@@ -1,0 +1,10 @@
+{
+	"servers": {
+		"my-mcp-server-004e7190": {
+			"type": "stdio",
+			"command": "uvx",
+			"args": []
+		}
+	},
+	"inputs": []
+}
