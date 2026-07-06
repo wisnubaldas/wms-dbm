@@ -3,6 +3,7 @@ import laravel from "laravel-vite-plugin";
 import { consoleForwardPlugin } from "vite-console-forward-plugin";
 
 export default defineConfig({
+    clearScreen: false,
     plugins: [
         laravel({
             input: ["resources/css/app.css", "resources/js/app.js"],

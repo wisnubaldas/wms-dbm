@@ -347,3 +347,12 @@ https://usermanualceisa40.gitbook.io/portal-ceisa40/~gitbook/mcp
 - Validasi terminologi, kode dokumen, dan alur customs clearance
 
 
+
+
+## 13. Aturan Route Active State & Menu Navigation
+
+Untuk memastikan navigasi Topbar dan Sidebar sinkron, **seluruh hirarki menu yang bersarang (nested) di config/menu.php WAJIB mengikuti pola penamaan rute berbasis titik (dot notation)** yang konsisten dengan nama fiturnya.
+
+- Contoh pola route: module.feature.action (misal: import.flight.arrival).
+- Penentuan menu aktif (ctive state) di Sidebar maupun Topbar wajib menggunakan pencocokan wildcard atau outeIs('prefix.*').
+- Level 'Child Menu' harus didefinisikan dengan base route prefix (misal: import.flight.*) atau memiliki properti penanda aktif seperti ctive_pattern di config menu. Jika bernilai # saat masa development, UI tetap harus siap menerima logika pengecekan saat nama rute aslinya sudah diimplementasikan.
