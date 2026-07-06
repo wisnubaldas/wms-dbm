@@ -1,5 +1,5 @@
 {{-- Header operasional dengan kontrol navigasi dan placeholder identitas pengguna. --}}
-<header class="topbar">
+<header class="topbar bg-info-subtle">
     <div class="with-vertical">
         <nav class="navbar navbar-expand-lg p-0">
             <ul class="navbar-nav">
@@ -95,9 +95,14 @@
                 </div>
                 <ul class="navbar-nav flex-row align-items-center">
                     <li class="nav-item">
+                        <a class="nav-link nav-icon-hover-bg rounded-circle" href="javascript:void(0)" id="themeToggle" aria-label="Toggle Theme">
+                            <i class="ti ti-sun fs-6 light-icon d-none"></i>
+                            <i class="ti ti-moon fs-6 dark-icon"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <span class="nav-link d-flex align-items-center gap-2">
-                            <span
-                                class="rounded-circle bg-success-subtle text-success d-inline-flex align-items-center justify-content-center round-36">
+                            <span class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center round-36">
                                 <i class="ti ti-user"></i>
                             </span>
                             <span class="d-none d-sm-inline fw-semibold">Administrator</span>
@@ -108,3 +113,4 @@
         </nav>
     </div>
 </header>
+
