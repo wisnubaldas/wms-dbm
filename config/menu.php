@@ -7,35 +7,11 @@ return [
             'icon' => 'ti-dots',
             'children' => [
                 [
-                    'title' => 'Dashboard Operasional Harian',
-                    'icon' => 'ti-circle',
+                    'title' => 'Operasional Harian',
+                    'icon' => 'ti-home-spark',
                     'route_name' => 'dashboard.dashboard.operasional.harian',
                     'url' => '/dashboard/dashboard/operasional/harian'
                 ],
-                [
-                    'title' => 'Monitoring Cargo Masuk',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'dashboard.monitoring.cargo.masuk',
-                    'url' => '/dashboard/monitoring/cargo/masuk'
-                ],
-                [
-                    'title' => 'Monitoring Cargo Keluar',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'dashboard.monitoring.cargo.keluar',
-                    'url' => '/dashboard/monitoring/cargo/keluar'
-                ],
-                [
-                    'title' => 'Monitoring Unpaid',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'dashboard.monitoring.unpaid',
-                    'url' => '/dashboard/monitoring/unpaid'
-                ],
-                [
-                    'title' => 'Monitoring Stock Gudang',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'dashboard.monitoring.stock.gudang',
-                    'url' => '/dashboard/monitoring/stock/gudang'
-                ]
             ]
         ],
         [
@@ -599,7 +575,7 @@ return [
             'children' => [
                 [
                     'title' => 'Incoming',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-truck',
                     'children' => [
                         [
                             'title' => 'Breakdown',
@@ -782,7 +758,7 @@ return [
                 ],
                 [
                     'title' => 'Outgoing',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-shopping-cart',
                     'children' => [
                         [
                             'title' => 'Acceptance',
@@ -958,89 +934,12 @@ return [
             'icon' => 'ti-dots',
             'children' => [
                 [
-                    'title' => 'Customer',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.customer',
-                    'url' => '/master/data/customer'
+                    'title' => 'Business Partner',
+                    'icon' => 'ti-briefcase',
+                    'route_name' => 'master.data.business.partner',
+                    'url' => '/master/data/business/partner'
                 ],
-                [
-                    'title' => 'Shipper',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.shipper',
-                    'url' => '/master/data/shipper'
-                ],
-                [
-                    'title' => 'Consignee',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.consignee',
-                    'url' => '/master/data/consignee'
-                ],
-                [
-                    'title' => 'Agent',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.agent',
-                    'url' => '/master/data/agent'
-                ],
-                [
-                    'title' => 'Airline',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.airline',
-                    'url' => '/master/data/airline'
-                ],
-                [
-                    'title' => 'Flight',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.flight',
-                    'url' => '/master/data/flight'
-                ],
-                [
-                    'title' => 'Route / Origin / Destination',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.route.origin.destination',
-                    'url' => '/master/data/route/origin/destination'
-                ],
-                [
-                    'title' => 'Kind of Goods',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.kind.of.goods',
-                    'url' => '/master/data/kind/of/goods'
-                ],
-                [
-                    'title' => 'Special Handling Code',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.special.handling.code',
-                    'url' => '/master/data/special/handling/code'
-                ],
-                [
-                    'title' => 'Tariff',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.tariff',
-                    'url' => '/master/data/tariff'
-                ],
-                [
-                    'title' => 'Shift',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.shift',
-                    'url' => '/master/data/shift'
-                ],
-                [
-                    'title' => 'Warehouse Location',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.warehouse.location',
-                    'url' => '/master/data/warehouse/location'
-                ],
-                [
-                    'title' => 'ULD / Cart / Pallet',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.uld.cart.pallet',
-                    'url' => '/master/data/uld/cart/pallet'
-                ],
-                [
-                    'title' => 'Customs Document Type',
-                    'icon' => 'ti-circle',
-                    'route_name' => 'master.data.customs.document.type',
-                    'url' => '/master/data/customs/document/type'
-                ]
+
             ]
         ],
         [
@@ -1049,7 +948,7 @@ return [
             'children' => [
                 [
                     'title' => 'International Report',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-server',
                     'children' => [
                         [
                             'title' => 'Import Report',
@@ -1065,7 +964,7 @@ return [
                 ],
                 [
                     'title' => 'Domestik Report',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-building-store',
                     'children' => [
                         [
                             'title' => 'Incoming Report',
@@ -1081,7 +980,7 @@ return [
                 ],
                 [
                     'title' => 'Finance Report',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-calendar-dollar',
                     'children' => [
                         [
                             'title' => 'Invoice Report',
@@ -1107,7 +1006,7 @@ return [
                 ],
                 [
                     'title' => 'Operational Report',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-vocabulary',
                     'children' => [
                         [
                             'title' => 'CWP Daily Report',
@@ -1164,61 +1063,61 @@ return [
             'children' => [
                 [
                     'title' => 'User Management',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-user',
                     'route_name' => 'system.user.management',
                     'url' => '/system/user/management'
                 ],
                 [
                     'title' => 'Role & Permission',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-lock',
                     'route_name' => 'system.role.and.permission',
                     'url' => '/system/role/and/permission'
                 ],
                 [
                     'title' => 'Menu Authorization',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-lock',
                     'route_name' => 'system.menu.authorization',
                     'url' => '/system/menu/authorization'
                 ],
                 [
                     'title' => 'Audit Trail',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-lock',
                     'route_name' => 'system.audit.trail',
                     'url' => '/system/audit/trail'
                 ],
                 [
                     'title' => 'Numbering Configuration',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-lock',
                     'route_name' => 'system.numbering.configuration',
                     'url' => '/system/numbering/configuration'
                 ],
                 [
                     'title' => 'Warehouse Configuration',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-lock',
                     'route_name' => 'system.warehouse.configuration',
                     'url' => '/system/warehouse/configuration'
                 ],
                 [
                     'title' => 'Printer Configuration',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-lock',
                     'route_name' => 'system.printer.configuration',
                     'url' => '/system/printer/configuration'
                 ],
                 [
                     'title' => 'Timbangan Configuration',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-lock',
                     'route_name' => 'system.timbangan.configuration',
                     'url' => '/system/timbangan/configuration'
                 ],
                 [
                     'title' => 'EDI Configuration',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-lock',
                     'route_name' => 'system.edi.configuration',
                     'url' => '/system/edi/configuration'
                 ],
                 [
                     'title' => 'Application Setting',
-                    'icon' => 'ti-circle',
+                    'icon' => 'ti-lock',
                     'route_name' => 'system.application.setting',
                     'url' => '/system/application/setting'
                 ]

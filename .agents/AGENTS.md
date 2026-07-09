@@ -153,12 +153,12 @@ Data dari Laravel harus dikirim ke JS menggunakan **Data Attributes** atau **Glo
 
 ```html
 <script>
-  window.WMS_Config = {
-      csrfToken: "{{ csrf_token() }}",
-      baseUrl: "{{ url('/') }}",
-      apiUrl: "{{ url('/api') }}",
-      pageData: @json($data)
-  };
+    window.WMS_Config = {
+        csrfToken: "{{ csrf_token() }}",
+        baseUrl: "{{ url('/') }}",
+        apiUrl: "{{ url('/api') }}",
+        pageData: @json($data)
+    };
 </script>
 ```
 
@@ -169,24 +169,24 @@ Gunakan pola **Revealing Module Pattern** (RMP) untuk logika form, AJAX, dan val
 ```javascript
 // resources/js/modules/barang.js
 const ModulBarang = (function ($) {
-  const DOM = { btnDelete: '.btn-delete-barang' };
+    const DOM = { btnDelete: ".btn-delete-barang" };
 
-  const bindEvents = function () {
-    $(document).on('click', DOM.btnDelete, handleDelete);
-  };
+    const bindEvents = function () {
+        $(document).on("click", DOM.btnDelete, handleDelete);
+    };
 
-  const handleDelete = function (e) {
-    e.preventDefault();
-    const id = $(this).data('id');
-    // Logika AJAX ke backend
-    // Tampilkan notifikasi (Toast/Alert) menggunakan komponen Bootstrap 5
-  };
+    const handleDelete = function (e) {
+        e.preventDefault();
+        const id = $(this).data("id");
+        // Logika AJAX ke backend
+        // Tampilkan notifikasi (Toast/Alert) menggunakan komponen Bootstrap 5
+    };
 
-  return {
-    init: function () {
-      bindEvents();
-    },
-  };
+    return {
+        init: function () {
+            bindEvents();
+        },
+    };
 })(jQuery);
 ```
 
@@ -211,9 +211,9 @@ const ModulBarang = (function ($) {
 Proyek ini menggunakan **Bootstrap 5** dan theme **Modernize**. Buat komponen secara mandiri berdasarkan referensi theme.
 
 - **Theme Reference:**
-  - `.agents\resource\modernize-bootstrap\dist`: Contoh theme hasil build yang sudah jadi. Jadikan referensi utama untuk melihat bentuk akhir HTML/CSS komponen.
-  - `.agents\resource\modernize-bootstrap\package\demos`: Theme lengkap yang masih mentah.
-  - `.agents\resource\modernize-bootstrap\package\starterkit`: Theme awal yang bisa diadopsi di awal pembuatan project.
+    - `.agents\resource\modernize-bootstrap\dist`: Contoh theme hasil build yang sudah jadi.
+    - `.agents\resource\modernize-bootstrap\package\demos`: Theme lengkap yang masih mentah. Jadikan referensi utama untuk melihat bentuk akhir HTML/CSS komponen.
+    - `.agents\resource\modernize-bootstrap\package\starterkit`: Theme awal yang bisa diadopsi di awal pembuatan project.
 
 **Aturan wajib:**
 
@@ -227,6 +227,7 @@ Proyek ini menggunakan **Bootstrap 5** dan theme **Modernize**. Buat komponen se
 Template referensi UI: **Modernize Bootstrap 5 Theme**.
 
 - Selalu rujuk ke folder `.agents\resource\modernize-bootstrap` untuk mengadopsi HTML structure dan component styling.
+- **Icon Reference:** Gunakan ikon dari [Tabler Icons](https://tabler.io/icons) sebagai standar seluruh icon dalam aplikasi, karena Modernize theme secara default menggunakan set ikon tersebut.
 
 ## 9. Aturan Master Data (Generic Action Pattern)
 
@@ -294,14 +295,14 @@ Folder **`.agents\resource\flow-bisnis`** adalah **acuan wajib** yang HARUS sela
 
 ### Daftar Dokumen Referensi
 
-| File | Keterangan |
-| ---- | ---------- |
-| `.agents\resource\flow-bisnis\user-story-backlog-import-export-mau.md` | User story & backlog untuk proses **Import/Export (MAU)** — gudang internasional, kepabeanan, dan manifest kargo |
-| `.agents\resource\flow-bisnis\user-story-gudang-domestik-incoming-outgoing.md` | User story & backlog untuk proses **Gudang Domestik** — incoming (penerimaan barang) dan outgoing (pengiriman barang) |
-| `.agents\resource\flow-bisnis\WMS_Cargo_Phase1_MVP_Database_Documentation.md` | Dokumentasi database MVP Phase 1 — struktur tabel, relasi, dan field yang disepakati |
-| `.agents\resource\flow-bisnis\ddl_migration.md` | DDL script Phase 1 MVP — CREATE TABLE lengkap dengan tipe data, constraint, dan foreign key |
-| `.agents\resource\flow-bisnis\CIMP-34thEdition2014.pdf` | Standar internasional CIMP (Cargo Interchange Message Procedures) edisi ke-34 — acuan format dokumen kargo |
-| `.agents\resource\flow-bisnis\manifest_fedex.pdf` | Contoh manifest FedEx sebagai referensi format dokumen pengiriman kargo nyata |
+| File                                                                                | Keterangan                                                                                                                                            |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.agents\resource\flow-bisnis\user-story-backlog-import-export-mau.md`              | User story & backlog untuk proses **Import/Export (MAU)** — gudang internasional, kepabeanan, dan manifest kargo                                      |
+| `.agents\resource\flow-bisnis\user-story-gudang-domestik-incoming-outgoing.md`      | User story & backlog untuk proses **Gudang Domestik** — incoming (penerimaan barang) dan outgoing (pengiriman barang)                                 |
+| `.agents\resource\flow-bisnis\WMS_Cargo_Phase1_MVP_Database_Documentation.md`       | Dokumentasi database MVP Phase 1 — struktur tabel, relasi, dan field yang disepakati                                                                  |
+| `.agents\resource\flow-bisnis\ddl_migration.md`                                     | DDL script Phase 1 MVP — CREATE TABLE lengkap dengan tipe data, constraint, dan foreign key                                                           |
+| `.agents\resource\flow-bisnis\CIMP-34thEdition2014.pdf`                             | Standar internasional CIMP (Cargo Interchange Message Procedures) edisi ke-34 — acuan format dokumen kargo                                            |
+| `.agents\resource\flow-bisnis\manifest_fedex.pdf`                                   | Contoh manifest FedEx sebagai referensi format dokumen pengiriman kargo nyata                                                                         |
 | [CEISA 4.0 Portal User Manual](https://usermanualceisa40.gitbook.io/portal-ceisa40) | User manual resmi sistem **CEISA 4.0** milik Bea Cukai Indonesia — acuan wajib untuk fitur kepabeanan (SPPB, PEB, BC 11, Pecah PU, customs clearance) |
 
 ### Aturan Penggunaan
@@ -328,12 +329,12 @@ https://usermanualceisa40.gitbook.io/portal-ceisa40/~gitbook/mcp
 
 ```json
 {
-  "mcpServers": {
-    "ceisa-docs": {
-      "type": "http",
-      "url": "https://usermanualceisa40.gitbook.io/portal-ceisa40/~gitbook/mcp"
+    "mcpServers": {
+        "ceisa-docs": {
+            "type": "http",
+            "url": "https://usermanualceisa40.gitbook.io/portal-ceisa40/~gitbook/mcp"
+        }
     }
-  }
 }
 ```
 
@@ -346,13 +347,11 @@ https://usermanualceisa40.gitbook.io/portal-ceisa40/~gitbook/mcp
 - Implementasi Portal Pengguna Jasa Bea Cukai
 - Validasi terminologi, kode dokumen, dan alur customs clearance
 
-
-
-
 ## 13. Aturan Route Active State & Menu Navigation
 
 Untuk memastikan navigasi Topbar dan Sidebar sinkron, **seluruh hirarki menu yang bersarang (nested) di config/menu.php WAJIB mengikuti pola penamaan rute berbasis titik (dot notation)** yang konsisten dengan nama fiturnya.
 
 - Contoh pola route: module.feature.action (misal: import.flight.arrival).
-- Penentuan menu aktif (ctive state) di Sidebar maupun Topbar wajib menggunakan pencocokan wildcard atau outeIs('prefix.*').
-- Level 'Child Menu' harus didefinisikan dengan base route prefix (misal: import.flight.*) atau memiliki properti penanda aktif seperti ctive_pattern di config menu. Jika bernilai # saat masa development, UI tetap harus siap menerima logika pengecekan saat nama rute aslinya sudah diimplementasikan.
+- Penentuan menu aktif (ctive state) di Sidebar maupun Topbar wajib menggunakan pencocokan wildcard atau
+  outeIs('prefix.\*').
+- Level 'Child Menu' harus didefinisikan dengan base route prefix (misal: import.flight.\*) atau memiliki properti penanda aktif seperti ctive_pattern di config menu. Jika bernilai # saat masa development, UI tetap harus siap menerima logika pengecekan saat nama rute aslinya sudah diimplementasikan.

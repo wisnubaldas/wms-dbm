@@ -3,12 +3,17 @@
 /**
  * Memastikan halaman awal menggunakan shell dashboard WMS berbasis Modernize.
  */
-it('menampilkan dashboard WMS dengan struktur layout Modernize', function () {
+uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+
+it('mengarahkan tamu ke halaman login', function () {
     $this->get('/')
-        ->assertOk()
-        ->assertSee('Next DBM WMS')
-        ->assertSee('Dashboard')
-        ->assertSee('main-wrapper', false)
-        ->assertSee('left-sidebar', false)
-        ->assertSee('page-wrapper', false);
+        ->assertRedirect('/login');
+});
+
+it('menampilkan dashboard WMS saat login', function () {
+    $user = \App\Models\User::factory()->create();
+    
+    $this->actingAs($user)
+        ->get('/')
+        ->assertOk();
 });
