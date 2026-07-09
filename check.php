@@ -1,0 +1,1 @@
+<?php $c=file_get_contents("config/menu.php"); $lines=explode("\n", $c); $stack=[]; foreach($lines as $i => $line){ $len=strlen($line); for($j=0;$j<$len;$j++){ if($line[$j]=="[") $stack[]=$i+1; if($line[$j]=="]") array_pop($stack); } } print_r($stack);

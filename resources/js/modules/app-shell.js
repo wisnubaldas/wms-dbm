@@ -116,6 +116,16 @@ const AppShell = (function ($) {
         });
     };
 
+    const handlePreloader = function () {
+        if (document.readyState === 'complete') {
+            $('.preloader').fadeOut();
+        } else {
+            $(window).on('load', function () {
+                $('.preloader').fadeOut();
+            });
+        }
+    };
+
     return {
         /**
          * Menginisialisasi interaksi shell aplikasi.
@@ -123,6 +133,7 @@ const AppShell = (function ($) {
          * @returns {void}
          */
         init: function () {
+            handlePreloader();
             initTheme();
             bindEvents();
         },

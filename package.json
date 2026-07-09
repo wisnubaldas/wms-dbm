@@ -16,6 +16,7 @@
         "@fontsource/ubuntu": "^5.2.8",
         "@popperjs/core": "^2.11.8",
         "@tabler/icons-webfont": "^3.44.0",
+        "apexcharts": "^5.16.0",
         "bootstrap": "^5.3.8",
         "jquery": "^3.7.1"
     }

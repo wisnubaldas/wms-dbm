@@ -20,4 +20,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/eksport/booking/acceptance', function () { return view('pages.dashboard'); })->name('eksport.booking.acceptance');
     Route::get('/eksport/booking/validation', function () { return view('pages.dashboard'); })->name('eksport.booking.validation');
     Route::get('/eksport/weighing', function () { return view('pages.dashboard'); })->name('eksport.weighing');
+
+    // System Dummy Routes for UI Testing
+    Route::get('/system/user/management', function () { return view('pages.dashboard'); })->name('system.user.management');
+    Route::get('/system/user/profile', function () { return view('pages.dashboard'); })->name('system.user.profile');
+    Route::get('/system/role/and/permission', function () { return view('pages.dashboard'); })->name('system.role.and.permission');
+    Route::get('/system/menu/authorization', function () { return view('pages.dashboard'); })->name('system.menu.authorization');
 });

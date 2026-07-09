@@ -10,7 +10,7 @@ return [
                     'title' => 'Operasional Harian',
                     'icon' => 'ti-home-spark',
                     'route_name' => 'dashboard.dashboard.operasional.harian',
-                    'url' => '/dashboard/dashboard/operasional/harian'
+                    'url' => '/'
                 ],
             ]
         ],
@@ -1062,22 +1062,29 @@ return [
             'icon' => 'ti-dots',
             'children' => [
                 [
-                    'title' => 'User Management',
-                    'icon' => 'ti-user',
-                    'route_name' => 'system.user.management',
-                    'url' => '/system/user/management'
-                ],
-                [
-                    'title' => 'Role & Permission',
-                    'icon' => 'ti-lock',
-                    'route_name' => 'system.role.and.permission',
-                    'url' => '/system/role/and/permission'
-                ],
-                [
-                    'title' => 'Menu Authorization',
-                    'icon' => 'ti-lock',
-                    'route_name' => 'system.menu.authorization',
-                    'url' => '/system/menu/authorization'
+                    'title' => 'User & Role Management',
+                    'icon' => 'ti-user-circle',
+                    'url' => '#',
+                    'children' => [
+                        [
+                            'title' => 'User Management',
+                            'icon' => 'ti-user-circle',
+                            'children' => [
+                                [
+                                    'title' => 'User CRUD',
+                                    'icon' => 'ti-user-circle',
+                                    'route_name' => 'system.user.management',
+                                    'url' => '/system/user/management'
+                                ],
+                                [
+                                    'title' => 'User Profile',
+                                    'route_name' => 'system.user.profile',
+                                    'url' => '/system/user/profile'
+                                ]
+                            ]
+                        ],
+
+                    ],
                 ],
                 [
                     'title' => 'Audit Trail',

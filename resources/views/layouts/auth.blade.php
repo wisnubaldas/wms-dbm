@@ -9,6 +9,7 @@
     <title>{{ config('app.name', 'WMS Admin') }} - @yield('title', 'Login')</title>
 
     <!-- Core Css -->
+    <link rel="stylesheet" href="{{ asset(config('modernize.asset_path') . '/css/styles.css') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>

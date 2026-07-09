@@ -8,13 +8,11 @@
         <div class="row">
             <div class="col-xl-7 col-xxl-8">
                 <a href="{{ url('/') }}" class="text-nowrap logo-img d-block px-4 py-9 w-100">
-                    <h2>WMS Admin</h2>
+                    <img src="{{ asset('images/logos/dark-logo.svg') }}" class="dark-logo" alt="Logo-Dark" />
+                    <img src="{{ asset('images/logos/light-logo.svg') }}" class="light-logo" alt="Logo-light" />
                 </a>
                 <div class="d-none d-xl-flex align-items-center justify-content-center h-n80">
-                    <!-- Placeholder image -->
-                    <div style="width: 500px; height: 400px; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center; border-radius: 1rem;">
-                        <span class="text-muted fs-4">WMS Illustration</span>
-                    </div>
+                    <img src="{{ asset('images/backgrounds/login-security.svg') }}" alt="modernize-img" class="img-fluid" width="500">
                 </div>
             </div>
             <div class="col-xl-5 col-xxl-4">
@@ -46,6 +44,7 @@
                                         Remember this Device
                                     </label>
                                 </div>
+                                <a class="text-primary fw-medium fs-3" href="#">Forgot Password?</a>
                             </div>
                             <button type="submit" class="btn btn-primary w-100 py-8 mb-4 rounded-2">Sign In</button>
                         </form>

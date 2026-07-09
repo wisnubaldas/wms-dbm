@@ -32,7 +32,7 @@ Aturan akses konteks:
 | Arsitektur          | Laravel Monolith (Multi-Page Application)                          |
 | Backend & Routing   | Laravel versi terbaru, PHP 8.3+                                    |
 | Frontend UI         | Laravel Blade Components (`<x-component>`)                         |
-| Interaktivitas (JS) | **jQuery 3.5.1** (TIDAK ADA React, Vue, atau Alpine)               |
+| Interaktivitas (JS) | **jQuery 3.7.1** (TIDAK ADA React, Vue, atau Alpine)               |
 | CSS Framework       | **Bootstrap 5** (compile Vite) — **Modernize theme**               |
 | CSS Format          | **CSS/SCSS**. Entry point: `resources/css/app.css` atau `app.scss` |
 | Build Tools         | Vite (bundling + minifying aset, bukan SPA)                        |
@@ -43,8 +43,23 @@ Aturan akses konteks:
 
 | Library   | Versi  | Fungsi                  |
 | --------- | ------ | ----------------------- |
-| jQuery    | ^3.5.1 | DOM manipulation / AJAX |
+| jQuery    | ^3.7.1 | DOM manipulation / AJAX |
 | Bootstrap | ^5.3.0 | UI Framework            |
+
+### Standard UI Libraries (install via npm, bundle via Vite)
+
+| Library              | Versi    | Fungsi                        |
+| -------------------- | -------- | ----------------------------- |
+| simplebar            | ^6.2.1   | Custom scrollbar (sidebar)    |
+| sweetalert2          | ^11.7.32 | Dialog konfirmasi/notifikasi  |
+| select2              | ^4.1.0   | Enhanced select dropdown      |
+| datatables.net       | ^1.13.6  | Tabel operasional             |
+| datatables.net-bs5   | ^1.13.8  | DataTables Bootstrap 5        |
+| bootstrap-datepicker | ^1.10.0  | Date picker                   |
+| daterangepicker      | ^3.1.0   | Date range picker             |
+| inputmask            | ^5.0.8   | Input masking                 |
+| jquery-validation    | ^1.19.5  | Form validation               |
+| moment               | ^2.29.4  | Date handling                 |
 
 ---
 
@@ -113,14 +128,121 @@ monolith/
 └── vite.config.js
 ```
 
+### Custom Footer
+Footer ditempatkan di dalam `.body-wrapper`, setelah content area. Jangan ikuti demo Modernize yang tidak memiliki footer jika proyek membutuhkannya.
+
+```html
+<footer class="footer text-center py-3">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <span class="text-muted">© {{ date('Y') }} DBM WMS — All rights reserved.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+```
+
 ---
 
 ## 4. Aturan UI — Bootstrap 5 Modernize Theme
 
 ### HTML Layout Structure (Wajib)
 
-Semua halaman wajib mengikuti struktur Modernize theme. Buat komponen secara mandiri tanpa bergantung pada plugin native selain bawaan theme.
-Gunakan Bootstrap 5 utility classes (`d-flex`, `container-fluid`, dll).
+Semua halaman wajib mengikuti struktur Modernize theme. Buat komponen secara mandiri tanpa bergantung pada plugin native selain bawaan theme. Gunakan Bootstrap 5 utility classes (`d-flex`, `container-fluid`, dll).
+
+Struktur HTML layout lengkap Modernize yang wajib diikuti:
+```html
+<html lang="en" dir="ltr" data-bs-theme="light" data-color-theme="Blue_Theme" data-layout="vertical">
+<head>
+    <!-- Meta, title, Vite CSS/JS -->
+</head>
+<body class="link-sidebar">
+  <!-- Preloader -->
+  <div class="preloader">...</div>
+  
+  <div id="main-wrapper">
+    <!-- Sidebar -->
+    <aside class="left-sidebar with-vertical">
+      <x-layouts.sidebar />
+    </aside>
+    
+    <div class="page-wrapper">
+      <!-- Header/Topbar -->
+      <header class="topbar">
+        <div class="with-vertical">
+            <x-layouts.topbar />
+        </div>
+      </header>
+      
+      <!-- Content Area -->
+      <div class="body-wrapper">
+        <div class="container-fluid">
+          <!-- Breadcrumb -->
+          <x-layouts.breadcrumb title="Page Title" subtitle="Home" />
+          
+          <!-- Page Content -->
+          
+          <!-- Footer -->
+          <x-layouts.footer />
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="dark-transparent sidebartoggler"></div>
+</body>
+</html>
+```
+
+Atribut wajib di `<html>`: `data-bs-theme`, `data-color-theme`, `data-layout`.
+
+### Sidebar Components
+Komponen sidebar harus menggunakan referensi class berikut agar layout bekerja dengan JS Modernize:
+- `sidebar-nav`, `scroll-sidebar`, `data-simplebar` untuk container scroll
+- `sidebarnav` (ul id)
+- `sidebar-item`, `sidebar-link`, `has-arrow`
+- `nav-small-cap` (section header)
+- `collapse first-level`, `two-level`, `three-level` (dropdown)
+- `brand-logo` (logo wrapper)
+- Active state classes: `.active`, `.in`, `.selected` (diurus via JS `sidebarmenu.js` atau backend rendering)
+
+### Header/Topbar Components
+Komponen utama di topbar meliputi:
+- Navbar structure (`navbar navbar-expand-lg`)
+- Sidebar toggler (`#headerCollapse`, `.sidebartoggler`)
+- Search modal trigger
+- Dark/Light mode toggle (`.moon` / `.sun`)
+- Notification dropdown & Profile dropdown
+- Quick links
+
+### Breadcrumb Component
+Gunakan breadcrumb card pattern khas Modernize:
+```html
+<div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
+  <div class="card-body px-4 py-3">
+    <div class="row align-items-center">
+      <div class="col-9">
+        <h4 class="fw-semibold mb-8">{{ $title }}</h4>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a class="text-muted text-decoration-none" href="#">{{ $subtitle }}</a>
+            </li>
+            <li class="breadcrumb-item" aria-current="page">{{ $title }}</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="col-3">
+        <div class="text-center mb-n5">
+          <!-- Gunakan image yang sesuai dengan desain modernize -->
+          <img src="{{ Vite::asset('resources/images/breadcrumb/ChatBc.png') }}" alt="" class="img-fluid mb-n4" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
 
 ### Grid & Spacing
 
@@ -133,13 +255,26 @@ Lokasi komponen (referensi): `resources/views/components/datatable`.
 
 Aturan Pembuatan DataTables:
 
-1. **Gunakan DataTables.net-BS5**: Penggunaan _plugin_ `DataTables.net` diwajibkan untuk tabel operasional. Tabel harus mematuhi struktur HTML dari referensi tema Modernize (misal merujuk pada `table-datatable-basic.html` di dalam folder tema).
-2. **Custom Filter Wajib**: Setiap pembuatan DataTables **harus** menyertakan custom filter form.
-3. **Hilangkan Default Search**: Fitur pencarian bawaan (default search bar) dari DataTables wajib dihilangkan (`searching: false`).
-4. **Custom Search Placement**: Pencarian data wajib menggunakan _custom search fields_ (form input pencarian khusus) yang diletakkan secara terpisah di dalam _card_ atau _container_ khusus di bagian atas tabel.
-5. Semua pembuatan DataTable/Grid wajib menggunakan pagination (paging aktif).
-6. DataTable di-reload via AJAX saat tombol Search diklik atau saat tombol Enter ditekan pada salah satu input pencarian.
-7. Pengambilan ID baris untuk aksi (seperti Edit, Delete, dan lainnya) wajib menggunakan atribut `data-id` elemen tombol secara langsung (misal: `$(this).data('id')`), bukan melalui pendeteksian baris DataTables row (`tbl.row(row).data().id`), untuk menjamin kompatibilitas penuh pada viewport responsive.
+1. **Gunakan DataTables.net-BS5**: Penggunaan _plugin_ `DataTables.net` diwajibkan untuk tabel operasional. Tabel harus mematuhi struktur HTML dari referensi tema Modernize:
+```html
+<div class="table-responsive">
+  <table id="my_table" class="table table-striped table-bordered text-nowrap align-middle">
+    <thead>...</thead>
+    <tbody>...</tbody>
+  </table>
+</div>
+```
+2. **Load Order CSS/JS**:
+```text
+CSS: datatables.net-bs5/css/dataTables.bootstrap5.min.css
+JS:  jQuery → Bootstrap → datatables.net/js/jquery.dataTables.min.js → init script
+```
+3. **Custom Filter Wajib**: Setiap pembuatan DataTables **harus** menyertakan custom filter form.
+4. **Hilangkan Default Search**: Fitur pencarian bawaan (default search bar) dari DataTables wajib dihilangkan (`searching: false`).
+5. **Custom Search Placement**: Pencarian data wajib menggunakan _custom search fields_ (form input pencarian khusus) yang diletakkan secara terpisah di dalam _card_ atau _container_ khusus di bagian atas tabel.
+6. Semua pembuatan DataTable/Grid wajib menggunakan pagination (paging aktif).
+7. DataTable di-reload via AJAX saat tombol Search diklik atau saat tombol Enter ditekan pada salah satu input pencarian.
+8. Pengambilan ID baris untuk aksi (seperti Edit, Delete, dan lainnya) wajib menggunakan atribut `data-id` elemen tombol secara langsung (misal: `$(this).data('id')`), bukan melalui pendeteksian baris DataTables row (`tbl.row(row).data().id`), untuk menjamin kompatibilitas penuh pada viewport responsive.
 
 ---
 
@@ -206,9 +341,21 @@ const ModulBarang = (function ($) {
 
 ---
 
-## 7. Aturan Penggunaan Eksternal Library (Plugin/Packages)
+## 7. Aturan Penggunaan Eksternal Library (Plugin/Packages) & Vite
 
-Proyek ini menggunakan **Bootstrap 5** dan theme **Modernize**. Buat komponen secara mandiri berdasarkan referensi theme.
+Proyek ini menggunakan **Bootstrap 5** dan theme **Modernize**. 
+Perhatikan bahwa Modernize asli menggunakan Gulp (`@@include()`), sedangkan proyek ini menggunakan **Vite + Blade `<x-component>`**. Semua partial Modernize diadaptasi sebagai Blade component.
+
+- **Theme JS Dependencies (Adaptasi Vite):**
+  File-file JS core theme harus diimport di `resources/js/app.js`:
+  - `app.init.js` (Config object)
+  - `theme.js` (Tooltips, popovers, preloader)
+  - `app.min.js` (Sidebar/layout toggle logic)
+  - `sidebarmenu.js` (Active menu detection)
+  - `simplebar` (Install via npm, wajib untuk sidebar scrollbar)
+
+- **On-Demand Components:**
+  Komponen-komponen UI dari demo (misal form advanced, chart) jangan dibuat/diimport sampai benar-benar dibutuhkan oleh project WMS ini (seperti Login, Dashboard, DataTables). Komponen yang tidak relevan dengan kebutuhan fitur spesifik tidak perlu dibuat.
 
 - **Theme Reference:**
     - `.agents\resource\modernize-bootstrap\dist`: Contoh theme hasil build yang sudah jadi.
@@ -227,7 +374,9 @@ Proyek ini menggunakan **Bootstrap 5** dan theme **Modernize**. Buat komponen se
 Template referensi UI: **Modernize Bootstrap 5 Theme**.
 
 - Selalu rujuk ke folder `.agents\resource\modernize-bootstrap` untuk mengadopsi HTML structure dan component styling.
-- **Icon Reference:** Gunakan ikon dari [Tabler Icons](https://tabler.io/icons) sebagai standar seluruh icon dalam aplikasi, karena Modernize theme secara default menggunakan set ikon tersebut.
+- **Icon Policy:**
+  - **Primary:** Gunakan **Tabler Icons** (`ti ti-*`) sebagai standar utama seluruh icon dalam aplikasi. Modernize theme secara default menggunakan set ikon tersebut.
+  - **Secondary:** **Solar Icons** (via Iconify) disiapkan untuk kebutuhan mendatang jika diperlukan, namun saat ini tidak wajib dan usahakan menggunakan Tabler Icons.
 
 ## 9. Aturan Master Data (Generic Action Pattern)
 
@@ -352,6 +501,11 @@ https://usermanualceisa40.gitbook.io/portal-ceisa40/~gitbook/mcp
 Untuk memastikan navigasi Topbar dan Sidebar sinkron, **seluruh hirarki menu yang bersarang (nested) di config/menu.php WAJIB mengikuti pola penamaan rute berbasis titik (dot notation)** yang konsisten dengan nama fiturnya.
 
 - Contoh pola route: module.feature.action (misal: import.flight.arrival).
-- Penentuan menu aktif (ctive state) di Sidebar maupun Topbar wajib menggunakan pencocokan wildcard atau
+- Penentuan menu aktif ( ctive state) di Sidebar maupun Topbar wajib menggunakan pencocokan wildcard atau
   outeIs('prefix.\*').
-- Level 'Child Menu' harus didefinisikan dengan base route prefix (misal: import.flight.\*) atau memiliki properti penanda aktif seperti ctive_pattern di config menu. Jika bernilai # saat masa development, UI tetap harus siap menerima logika pengecekan saat nama rute aslinya sudah diimplementasikan.
+- Level 'Child Menu' harus didefinisikan dengan base route prefix (misal: import.flight.\*) atau memiliki properti penanda aktif seperti  ctive_pattern di config menu. Jika bernilai # saat masa development, UI tetap harus siap menerima logika pengecekan saat nama rute aslinya sudah diimplementasikan.
+
+### Aturan Navigasi & Render Menu Level 3
+1. **Sidebar Level 2 Fallback**: Karena sidebar secara default hanya merender maksimal 2 kedalaman level, menu parent Level 2 yang hanya berfungsi sebagai container (tanpa route) wajib memiliki URL fallback yang mengarah ke route dari children pertamanya. Ini menjamin menu tersebut bisa diklik, merender halaman dengan benar tanpa 404, dan mencapai state ctive.
+2. **Topbar Apps Dropdown Dinamis**: Menu turunan Level 3 dirender secara dinamis di area Topbar menggunakan format Metis Menu atau Apps Dropdown. Dropdown ini HANYA akan muncul jika parent menu tersebut sedang terbuka/aktif.
+3. **Route Binding Wajib**: Algoritma menu aktif bergantung sepenuhnya pada deteksi nama rute Laravel (equest()->routeIs()). Setiap rancangan menu baru (sekalipun untuk testing layout UI sementara) wajib dibuatkan Route::get() dummy di dalam outes/web.php agar status navigasinya dapat ditrack.

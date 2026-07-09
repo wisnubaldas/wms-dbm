@@ -55,7 +55,18 @@
                                         @foreach($parentMenu['children'] as $childMenu)
                                             @php 
                                                 $isChildActive = isMenuActive($childMenu);
-                                                $childUrl = (isset($childMenu['route_name']) && Route::has($childMenu['route_name'])) ? route($childMenu['route_name']) : ((isset($childMenu['route']) && Route::has($childMenu['route'])) ? route($childMenu['route']) : ($childMenu['url'] ?? '#'));
+                                                
+                                                // Resolve URL: if this menu has no route but has children, use the first child's route
+                                                if (isset($childMenu['route_name']) && Route::has($childMenu['route_name'])) {
+                                                    $childUrl = route($childMenu['route_name']);
+                                                } elseif (isset($childMenu['route']) && Route::has($childMenu['route'])) {
+                                                    $childUrl = route($childMenu['route']);
+                                                } elseif (isset($childMenu['children']) && count($childMenu['children']) > 0) {
+                                                    $firstChild = $childMenu['children'][0];
+                                                    $childUrl = isset($firstChild['route_name']) && Route::has($firstChild['route_name']) ? route($firstChild['route_name']) : (isset($firstChild['route']) && Route::has($firstChild['route']) ? route($firstChild['route']) : $firstChild['url'] ?? '#');
+                                                } else {
+                                                    $childUrl = $childMenu['url'] ?? '#';
+                                                }
                                             @endphp
                                             <li class="sidebar-item">
                                                 <a href="{{ $childUrl }}" class="sidebar-link {{ $isChildActive ? 'active' : '' }}">

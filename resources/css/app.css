@@ -1,8 +1,4 @@
 /* Override aplikasi. CSS utama Modernize dimuat sebagai asset statis dari layout Blade. */
-@import "@fontsource/ubuntu/400.css";
-@import "@fontsource/ubuntu/500.css";
-@import "@fontsource/ubuntu/700.css";
-@import "@tabler/icons-webfont/dist/tabler-icons.min.css";
 
 :root {
     --bs-body-font-family: 'Ubuntu', sans-serif !important;

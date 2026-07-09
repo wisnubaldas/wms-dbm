@@ -13,7 +13,12 @@
     @stack('styles')
 </head>
 
-<body data-sidebartype="full">
+<body class="link-sidebar" data-sidebartype="full">
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="lds-ripple img-fluid"></div>
+    </div>
+    
     {{-- Shell utama mengikuti struktur vertical layout Modernize. --}}
     <div id="main-wrapper">
         @include('layouts.sidebar')
