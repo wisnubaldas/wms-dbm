@@ -1,11 +1,6 @@
 <?php
 
-use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
-
-Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login')->middleware('guest');
-Route::post('/login', [LoginController::class, 'login'])->middleware('guest');
-Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {
@@ -27,3 +22,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/system/role/and/permission', function () { return view('pages.dashboard'); })->name('system.role.and.permission');
     Route::get('/system/menu/authorization', function () { return view('pages.dashboard'); })->name('system.menu.authorization');
 });
+
+require __DIR__.'/auth.php';
